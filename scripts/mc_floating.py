@@ -12,9 +12,14 @@ Steps
   2. Accepted points: blocks of both starts are pooled (40 blocks).
   3. Per T: slope s of ln|C3| versus ln L (L >= 96), eta_P and eta_Q from ln S versus ln L
      (L >= 72), 1/eta_P + 1/eta_Q, xi_P/L per L.
-  4. T_a: (i) -s = 2 (C3 L^2 scale invariant, the Gaussian unlocking point where 9 eta_P/2 = 2),
-           (ii) eta_P = 4/9, (iii) crossing of C3 L^2 for the two largest L.
+  4. T_a (where C3 stops converging to a finite value and starts to decay with L):
+           (i) crossing of C3(L) for the pairs (96, 192), (72, 144): below it C3 grows with L, above
+               it C3 falls. For the global Potts phase the Gaussian floating phase gives
+               C3 ~ L^{2 - Delta}, Delta = 9 eta_P/2, so C3(L) itself is scale invariant at unlocking;
+           (ii) eta_P = 4/9;  (iii) crossing of C3 L^2 (the local-operator scaling Delta = 2).
      T_h: 1/eta_P + 1/eta_Q = 4, and the Potts xi/L crossing of the largest pairs.
+  C3 is used with the sign of the locked V state (C3 < 0 there), c = -C3; the slope s of c versus L
+  (L >= 96) comes from a weighted fit c = A L^s, which also works when c is small.
 Usage: python scripts/mc_floating.py   (writes figures/fig_mc_floating.png)
 """
 import os, sys
@@ -58,6 +63,18 @@ def fit_slope(Ls, v, e):
     A = np.vstack([x, np.ones_like(x)]).T*np.sqrt(w)[:, None]
     sol = np.linalg.lstsq(A, y*np.sqrt(w), rcond=None)[0]
     return sol[0], np.sqrt(np.linalg.inv(A.T @ A)[0, 0])
+
+
+def power_fit(Ls, c, e):
+    """weighted fit c = A L^s; returns (s, ds). Works for small or noisy c."""
+    from scipy.optimize import curve_fit
+    Ls = np.asarray(Ls, float); x0 = Ls[-1]
+    try:
+        p, cov = curve_fit(lambda L, A, s: A*(L/x0)**s, Ls, c, p0=[max(c[-1], 1e-3), 0.0], sigma=e,
+                           absolute_sigma=True, maxfev=20000)
+        return p[1], np.sqrt(cov[1, 1])
+    except Exception:
+        return np.nan, np.nan
 
 
 def first_cross(Ts, y, level):
@@ -107,7 +124,7 @@ def summarise(tab, status):
             g = lambda i, LL: (np.array([tab[(h, T, L)][0][i] for L in LL]), np.array([tab[(h, T, L)][1][i] for L in LL]))
             big = [L for L in Ls if L >= 96]; mid = [L for L in Ls if L >= 72]
             c3, c3e = g(8, big)
-            s3 = fit_slope(big, np.abs(c3), c3e) if len(big) >= 2 and np.all(np.abs(c3) > 2*c3e) else (np.nan, np.nan)
+            s3 = power_fit(big, -c3, c3e) if len(big) >= 2 else (np.nan, np.nan)
             eP = fit_slope(mid, *g(1, mid)) if len(mid) >= 2 else (np.nan, np.nan)
             eQ = fit_slope(mid, *g(2, mid)) if len(mid) >= 2 else (np.nan, np.nan)
             eta_P, eta_Q = 2 - eP[0], 2 - eQ[0]
@@ -116,15 +133,17 @@ def summarise(tab, status):
                              flags={L: status.get((h, T, L), "missing") for L in Lall}))
         # transition estimates
         s3 = np.array([r["s3"] for r in rows]); eP = np.array([r["eP"] for r in rows]); G = np.array([r["G"] for r in rows])
-        Ta_slope = first_cross(Ts, -s3, 2.0)
+        Ta_slope = first_cross(Ts, s3, 0.0)
         Ta_eta = first_cross(Ts, eP, 4/9)
         Th_G = first_cross(Ts, G, 4.0)
         cross = {}
         pairs = [(L1, L2) for L1, L2 in ((96, 192), (72, 144), (48, 96)) if all((h, T, L) in tab for T in Ts for L in (L1, L2))]
         for L1, L2 in pairs:
             cross[(L1, L2)] = first_cross(Ts, [tab[(h, T, L2)][0][4] - tab[(h, T, L1)][0][4] for T in Ts], 0.0)
-            # C3 L^2 crossing
-            c = [abs(tab[(h, T, L2)][0][8])*L2**2 - abs(tab[(h, T, L1)][0][8])*L1**2 for T in Ts]
+            # C3(L) crossing (sign of the V state: c = -C3) and C3 L^2 crossing
+            c = [-tab[(h, T, L2)][0][8] + tab[(h, T, L1)][0][8] for T in Ts]
+            cross[("C3", L1, L2)] = first_cross(Ts, c, 0.0)
+            c = [-tab[(h, T, L2)][0][8]*L2**2 + tab[(h, T, L1)][0][8]*L1**2 for T in Ts]
             cross[("C3L2", L1, L2)] = first_cross(Ts, c, 0.0)
         out.append(dict(h=h, Ts=Ts, Ls=Lall, rows=rows, Ta_slope=Ta_slope, Ta_eta=Ta_eta, Th_G=Th_G, cross=cross))
     return out
@@ -140,10 +159,10 @@ def figure(tab, summ):
         a = ax[0, j]
         for L in Ls:
             TT = [T for T in Ts if (h, T, L) in tab]
-            v = np.array([abs(tab[(h, T, L)][0][8]) for T in TT]); e = np.array([tab[(h, T, L)][1][8] for T in TT])
+            v = np.array([-tab[(h, T, L)][0][8] for T in TT]); e = np.array([tab[(h, T, L)][1][8] for T in TT])
             a.errorbar(TT, v, e, fmt="o-", ms=3, color=shade[L], label=f"L={L}")
-        a.set_yscale("log"); a.set_ylim(1e-3, 1.2)
-        a.set_title(f"h = {h:g}: |C₃| = |⟨cos 3α⟩|", fontsize=10); a.set_xlabel("T")
+        a.axhline(0, color=GREY, lw=0.8)
+        a.set_title(f"h = {h:g}: −C₃ = −⟨cos 3α⟩", fontsize=10); a.set_xlabel("T")
         if j == 0: a.legend(fontsize=7, frameon=False)
         b = ax[1, j]
         for L in Ls:
@@ -155,17 +174,19 @@ def figure(tab, summ):
         b.set_title(f"h = {h:g}: Potts ξ_P/L  (× = n_meas < 1000 τ)", fontsize=10); b.set_xlabel("T")
         c = ax[2, j]; R = s["rows"]
         c.errorbar(Ts, [r["eP"] for r in R], [r["deP"] for r in R], fmt="o-", color=ORANGE, label="η_P (L ≥ 72)")
-        c.errorbar(Ts, [-r["s3"]*2/9 for r in R], [r["ds3"]*2/9 for r in R], fmt="s:", color=TEAL, ms=4,
-                   label="(2/9)·(−d ln|C₃|/d ln L), L ≥ 96")
+        c.errorbar(Ts, [(2 - r["s3"])*2/9 for r in R], [r["ds3"]*2/9 for r in R], fmt="s:", color=TEAL, ms=4,
+                   label="(2/9)(2 − d ln C₃/d ln L), L ≥ 96 [= η_P in D]")
         c.axhline(4/9, color=GREY, ls="--", lw=1); c.text(Ts[0], 4/9 + 0.01, "4/9", color=GREY, fontsize=8)
         c.set_ylim(0, 1.2); c.set_title(f"h = {h:g}: η_P(T)", fontsize=10); c.set_xlabel("T"); c.legend(fontsize=7, frameon=False)
         d = ax[3, j]
         d.errorbar(Ts, [r["G"] for r in R], [r["dG"] for r in R], fmt="o-", color=INK)
         d.axhline(4, color=ORANGE, ls="--", lw=1); d.set_ylim(0, 12)
-        for key, col, ls in ((s["Ta_slope"], TEAL, ":"), (s["Th_G"], ORANGE, "-")):
+        big = [k for k in s["cross"] if k[0] == "C3"]
+        Ta = s["cross"][big[0]] if big else s["Ta_slope"]
+        for key, col, ls in ((Ta, TEAL, ":"), (s["Th_G"], ORANGE, "-")):
             if np.isfinite(key):
                 for axx in (a, b, c, d): axx.axvline(key, color=col, ls=ls, lw=1)
-        d.set_title(f"h = {h:g}: 1/η_P + 1/η_Q  (dotted T_a, solid T_h)", fontsize=10); d.set_xlabel("T")
+        d.set_title(f"h = {h:g}: 1/η_P + 1/η_Q  (dotted: C₃ crossing, solid: Σ1/η = 4)", fontsize=10); d.set_xlabel("T")
     fig.tight_layout()
     fig.savefig(os.path.join(ROOT, "figures", "fig_mc_floating.png"), dpi=140)
 
@@ -180,14 +201,14 @@ if __name__ == "__main__":
     summ = summarise(tab, status)
     for s in summ:
         print(f"\nh = {s['h']:g}   L = {s['Ls']}")
-        print("    T     | xi_P/L per L                     | |C3| per L                          | dln|C3|/dlnL (L>=96) | eta_P     eta_Q     | 1/eP+1/eQ")
+        print("    T     | xi_P/L per L                     | -C3 per L                           | dlnC3/dlnL (L>=96)   | eta_P     eta_Q     | 1/eP+1/eQ")
         for r in s["rows"]:
             T = r["T"]
             xs = " ".join(f"{tab[(s['h'], T, L)][0][4]:.3f}" if (s['h'], T, L) in tab else "  -  " for L in s["Ls"])
-            cs = " ".join(f"{abs(tab[(s['h'], T, L)][0][8]):.4f}" if (s['h'], T, L) in tab else "  -   " for L in s["Ls"])
+            cs = " ".join(f"{-tab[(s['h'], T, L)][0][8]:+.3f}" if (s['h'], T, L) in tab else "  -   " for L in s["Ls"])
             fl = "".join("*" if "short" in v else ("x" if v == "discarded" else ".") for v in r["flags"].values())
             print(f"  {T:.5f} | {xs:32s} | {cs:35s} | {r['s3']:6.2f}({r['ds3']:.2f})        | {r['eP']:.3f}({r['deP']:.3f}) {r['eQ']:.3f}({r['deQ']:.3f}) | {r['G']:5.2f}({r['dG']:.2f})  {fl}")
         cr = "  ".join(f"{k}: {v:.4f}" for k, v in s["cross"].items())
-        print(f"  T_a: -dln|C3|/dlnL = 2 at {s['Ta_slope']:.4f};  eta_P = 4/9 at {s['Ta_eta']:.4f}")
+        print(f"  T_a: fitted slope of C3 (L>=96) changes sign at {s['Ta_slope']:.4f};  eta_P = 4/9 at {s['Ta_eta']:.4f}")
         print(f"  T_h: 1/eta_P + 1/eta_Q = 4 at {s['Th_G']:.4f};  crossings {cr}")
     figure(tab, summ)

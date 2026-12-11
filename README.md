@@ -32,11 +32,12 @@
 | V 쪽 상도표 | r < 1/4: V→Π→P, 1/4–7/9: 단일 전이, > 7/9: V→D→P (맨 값 h = 4.21, 7.18) | [유도, 가우스 근사] | figures/fig_v_side_phase_diagram.png |
 | 몬테카를로 (h = 4, 5, 6) | 1/η_P + 1/η_Q = 3.4–3.7 (예측 4), η_⊥ = (η_P+η_Q)/4 는 1% 안, ρ_s/T_c = 0.84–1.24 > 2/π | [수치확인, L ≤ 96] | src/mc_triangular_field.c, scripts/mc_summary.py, figures/fig_mc_v_side.png |
 | 다중임계점 (과제 A) | h = 3.3 에 Π 창 (T_BKT ≤ 0.270 < T_P = 0.312), h = 4 에는 없음; ρ_s(144)/T_P 가 2/π 를 지나는 h* ≈ 3.7 | [수치확인, L ≤ 144] | scripts/mc_multicritical.py, figures/fig_mc_multicritical.png |
+| 떠 있는 상 D (과제 B) | h = 6, 7 에서 ξ_P/L 이 T_c 의 10–13% 구간에서 L = 96–192 에 무관; C₃ 교차와 ξ_P/L 교차는 0–0.009 안에서 함께 내려감; h = 8 은 평형화 부족 | [판정 불가] (평탄 구간은 [수치확인]) | scripts/mc_floating.py, figures/fig_mc_floating.png |
 | ρ_s 외삽 (과제 C) | ρ_s/T_c (L → ∞, WM 꼴) = 0.70, 0.95, 1.02 (h = 4, 5, 6), 2/(πη_Q) 와 1σ 안 | [수치확인, 외삽식 의존] | scripts/mc_multicritical.py |
 
 ## 진행 중인 작업 의뢰
 
-- [requests/mc-followup-for-claude-code.md](requests/mc-followup-for-claude-code.md): 다중임계점 (h ≈ 3.3–4) 과 떠 있는 상 D (h = 6–8) 의 몬테카를로 후속 측정.
+- [requests/mc-followup-for-claude-code.md](requests/mc-followup-for-claude-code.md): 다중임계점 (h ≈ 3.3–4) 과 떠 있는 상 D (h = 6–8) 의 몬테카를로 후속 측정. 실행 완료, 결과는 notes/v-side-phase-diagram.md 7.1–7.3절.
 
 ## 폴더
 
@@ -78,6 +79,9 @@ python figures/fig_v_side_phase_diagram.py      # V 쪽 해석적 상도표 그�
 gcc -O3 -march=native -o mc src/mc_triangular_field.c -lm
 cat data/fine_jobs.txt | xargs -P 2 -L 1 sh -c './mc $0 $1 $2 $3 $4 $5 $6' > fine.dat   # 2코어 약 20분
 python scripts/mc_summary.py data/mc_fine.dat figures
+scripts/run_jobs.sh data/multicritical_jobs.txt data/mc_multicritical.dat 4   # 과제 A, 4코어 약 50분
+RANDOM_OUT=data/mc_floating.dat VSTART_OUT=data/mc_floating_vstart.dat scripts/run_split.sh data/floating_jobs.txt -split 4   # 과제 B, 4코어 약 6시간
+python scripts/mc_multicritical.py; python scripts/mc_floating.py
 
 # 격자 접합 (입출력 파일이 현재 폴더 기준이므로 data/ 에서 실행)
 cd data

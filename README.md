@@ -32,6 +32,10 @@
 | V 쪽 상도표 | r < 1/4: V→Π→P, 1/4–7/9: 단일 전이, > 7/9: V→D→P (맨 값 h = 4.21, 7.18) | [유도, 가우스 근사] | figures/fig_v_side_phase_diagram.png |
 | 몬테카를로 (h = 4, 5, 6) | 1/η_P + 1/η_Q = 3.4–3.7 (예측 4), η_⊥ = (η_P+η_Q)/4 는 1% 안, ρ_s/T_c = 0.84–1.24 > 2/π | [수치확인, L ≤ 96] | src/mc_triangular_field.c, scripts/mc_summary.py, figures/fig_mc_v_side.png |
 
+## 진행 중인 작업 의뢰
+
+- [requests/mc-followup-for-claude-code.md](requests/mc-followup-for-claude-code.md): 다중임계점 (h ≈ 3.3–4) 과 떠 있는 상 D (h = 6–8) 의 몬테카를로 후속 측정.
+
 ## 폴더
 
 - `src/s2_triangular.py` 삼각격자 Heisenberg + 쌍이차 + 자기장 모형과 완화
@@ -41,6 +45,7 @@
 - `tests/` 위상 진술의 빠른 확인
 - `notes/` 해석 유도
 - `manuscript/` 원고 (아직 없음)
+- `requests/` Claude Code 등에 맡기는 작업 의뢰서
 
 ## 본 논문 저장소에서 옮긴 것
 

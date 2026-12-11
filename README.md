@@ -30,6 +30,7 @@
 | V 쪽 유효 이론 | (χ, φ) 토러스를 (χ+π, φ+π) 로 묶은 T²/ℤ₂: ℤ₃ 벽이 반정수 소용돌이의 π 끈 | [증명] | notes/v-side-phase-diagram.md |
 | 맨 강성 | ρ_χ = (ℓ/2π)²/(2√3), ρ_s = Σsin²θ/(2√3); r = ρ_s/ρ_χ 는 고원 끝 0 → 포화 1 | [수치확인] | scripts/v_side_stiffness.py, v_side_phase_diagram.py |
 | V 쪽 상도표 | r < 1/4: V→Π→P, 1/4–7/9: 단일 전이, > 7/9: V→D→P (맨 값 h = 4.21, 7.18) | [유도, 가우스 근사] | figures/fig_v_side_phase_diagram.png |
+| 몬테카를로 (h = 4, 5, 6) | 1/η_P + 1/η_Q = 3.4–3.7 (예측 4), η_⊥ = (η_P+η_Q)/4 는 1% 안, ρ_s/T_c = 0.84–1.24 > 2/π | [수치확인, L ≤ 96] | src/mc_triangular_field.c, scripts/mc_summary.py, figures/fig_mc_v_side.png |
 
 ## 폴더
 
@@ -67,6 +68,9 @@ python scripts/wall_hessian.py                  # 벽의 헤시안, h 와 b 훑�
 python scripts/n4_wall_tensions.py              # N = 4 바닥 상태와 벽 장력 (수 분)
 python scripts/v_side_phase_diagram.py          # 맨 강성과 r(h), data/v_side_bare_stiffness.npy (약 3분)
 python figures/fig_v_side_phase_diagram.py      # V 쪽 해석적 상도표 그림
+gcc -O3 -march=native -o mc src/mc_triangular_field.c -lm
+cat data/fine_jobs.txt | xargs -P 2 -L 1 sh -c './mc $0 $1 $2 $3 $4 $5 $6' > fine.dat   # 2코어 약 20분
+python scripts/mc_summary.py data/mc_fine.dat figures
 
 # 격자 접합 (입출력 파일이 현재 폴더 기준이므로 data/ 에서 실행)
 cd data

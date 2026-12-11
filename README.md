@@ -27,6 +27,9 @@
 | Y 접합의 무늬 | 세 벽의 위상이 (Δ, Δ, −2Δ), Δ″ = Δ/(ℓr), ℓ = 37.3, 37.9 (L = 96), 40.6 (L = 192) | [수치확인], 코어 기제는 [추측] | scripts/y_junction_twist_profile.py |
 | N = 4 의 위상 | χ(P₀) = −6 (M < 2), +2 (M > 2), 양쪽 모두 연결 | [수치확인] | scripts/linkage_topology.py |
 | N = 4 의 벽 | 3:1 상: 부호 반전 벽이 가장 가벼움. 2:2 상: 두 종류가 축퇴 | [수치확인, b ≪ J 공면 경로] | scripts/n4_wall_tensions.py |
+| V 쪽 유효 이론 | (χ, φ) 토러스를 (χ+π, φ+π) 로 묶은 T²/ℤ₂: ℤ₃ 벽이 반정수 소용돌이의 π 끈 | [증명] | notes/v-side-phase-diagram.md |
+| 맨 강성 | ρ_χ = (ℓ/2π)²/(2√3), ρ_s = Σsin²θ/(2√3); r = ρ_s/ρ_χ 는 고원 끝 0 → 포화 1 | [수치확인] | scripts/v_side_stiffness.py, v_side_phase_diagram.py |
+| V 쪽 상도표 | r < 1/4: V→Π→P, 1/4–7/9: 단일 전이, > 7/9: V→D→P (맨 값 h = 4.21, 7.18) | [유도, 가우스 근사] | figures/fig_v_side_phase_diagram.png |
 
 ## 폴더
 
@@ -62,6 +65,8 @@ python scripts/linkage_topology.py              # N = 4, 5 의 성분과 χ (수
 python scripts/wall_stability.py                # 비공면 잡음에서 벽 완화, α 훑기
 python scripts/wall_hessian.py                  # 벽의 헤시안, h 와 b 훑기
 python scripts/n4_wall_tensions.py              # N = 4 바닥 상태와 벽 장력 (수 분)
+python scripts/v_side_phase_diagram.py          # 맨 강성과 r(h), data/v_side_bare_stiffness.npy (약 3분)
+python figures/fig_v_side_phase_diagram.py      # V 쪽 해석적 상도표 그림
 
 # 격자 접합 (입출력 파일이 현재 폴더 기준이므로 data/ 에서 실행)
 cd data

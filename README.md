@@ -48,7 +48,7 @@
 - `src/s2_triangular.py` 삼각격자 Heisenberg + 쌍이차 + 자기장 모형과 완화
 - `scripts/` 실행 스크립트 (난수 시드는 스크립트 안에 고정)
 - `figures/` 그림 스크립트와 출력
-- `data/` 완화된 상태 (pickle)
+- `data/` 몬테카를로 블록 평균, 완화된 접합 배위, 유도 표. 파일별 내용·열·만든 스크립트와 그림·표 대응은 [data/README.md](data/README.md)
 - `tests/` 위상 진술의 빠른 확인
 - `notes/` 해석 유도
 - `manuscript/` 원고: `outline.md` (핵심 문장, 주장 목록, 그림 계획), `main.tex` (REVTeX 4.2, PRB), `refs.bib` (Crossref 로 확인한 항목만), `CHANGES.md`
@@ -71,6 +71,7 @@ collinear-noncollinear-defect-correspondence 의 커밋 `ed2992e` 에서 복사�
 ```bash
 # 원고 그림 (manuscript/figures/ 에 PDF 로 저장, 각 수 초; fig3 은 약 50초)
 for f in fig1_model fig2_junction fig3_flux fig4_sequence fig5_mc fig6_window; do python figures/$f.py; done
+python scripts/make_table2.py                   # 원고 Table II → data/table2_mc_summary.csv
 
 pytest tests/                                   # 링크 공간과 곡률 적분, 몇 초
 

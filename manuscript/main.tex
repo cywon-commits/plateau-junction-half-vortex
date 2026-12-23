@@ -1,4 +1,4 @@
-% Draft v0.3 (W4 complete): all sections written. Open: authors, funding sentence, data citation, figure review (P1-P6).
+% Draft v0.4: data availability and Table II updated. Open: authors, funding sentence, archive DOI, figure review (P1-P6).
 \documentclass[reprint,aps,prb,longbibliography,amsmath,amssymb]{revtex4-2}
 \usepackage{graphicx}
 \usepackage{dcolumn}
@@ -470,8 +470,10 @@ Eq.~\eqref{eq:relations}.
 The spin stiffness at $\Tc$ exceeds the value $2/\pi$ of a single $XY$ field at $h=5J$ and $6J$ for all sizes
 studied, and it is closer to $2/\pi$ at $h=4J$.
 Its extrapolation to infinite size depends on the assumed form of the finite-size correction
-(Appendix~\ref{app:numerics}): one form keeps the values at $h=5J$ and $6J$ above $2/\pi$ and the other does not.
+(Appendix~\ref{app:numerics}): a logarithmic form keeps the values at $h=5J$ and $6J$ well above $2/\pi$, while a form
+linear in $1/\ln L$ gives values within about one standard deviation of $2/\pi$ at $h=6J$ and three above it at $h=5J$.
 The stiffness therefore supports the half-junction transition less firmly than the exponents do.
+At $h=4J$ the two extrapolations bracket $2/\pi$.
 
 These observations account for two features reported in Ref.~\cite{seabra2011}.
 The nearly field-independent ratio $\beta/\nu\approx1/4$ of the sublattice order is $\etaP\approx1/2$, and the
@@ -482,18 +484,18 @@ $1.5$ to $2.5$.
 \begin{table*}[t]
 \caption{Monte Carlo results for the transition out of the V phase, Eq.~\eqref{eq:H} with $b=0$, $L\le96$.
 The predictions of Eq.~\eqref{eq:relations} are $1/\etaP+1/\etaQ=4$ and $\etaT=(\etaP+\etaQ)/4$.
-The stiffness is given for $L=96$ and extrapolated with a logarithmic correction; the extrapolated value
-depends on the form of the correction and is 20\% to 45\% lower for a form linear in $1/\ln L$, which
-brings it to or below $2/\pi$.}
+The stiffness is given for $L=96$ and for two extrapolations to infinite size, with the correction
+$1/(2\ln L+C)$ (log) and with a form linear in $1/\ln L$ (lin); for comparison $2/\pi=0.637$.
+Numbers in parentheses are one standard deviation of the last digits.}
 \label{tab:mc}
 \begin{ruledtabular}
-\begin{tabular}{cccccccccc}
+\begin{tabular}{ccccccccccc}
 $h/J$ & $\Tc/J$ & $\etaP$ & $\etaQ$ & $\etaT$ & $1/\etaP+1/\etaQ$ & $(\etaP+\etaQ)/4$ &
-$\rhos/\Tc$ ($L=96$) & $\rhos/\Tc$ (extrap.) & $\etaP/\etaQ$ \\
+$\rhos/\Tc$ ($L=96$) & $\rhos/\Tc$ (log) & $\rhos/\Tc$ (lin) & $\etaP/\etaQ$ \\
 \hline
-4 & 0.271 & 0.45(12) & 0.85(10) & 0.32(5) & 3.4(6) & 0.325 & 0.84(6) & 0.70 & 0.54 \\
-5 & 0.212 & 0.48(7)  & 0.65(8)  & 0.28(3) & 3.6(4) & 0.281 & 1.14(5) & 0.95 & 0.74 \\
-6 & 0.160 & 0.51(8)  & 0.57(10) & 0.27(3) & 3.7(4) & 0.269 & 1.24(7) & 1.02 & 0.89 \\
+4 & 0.271(3) & 0.45(12) & 0.85(10) & 0.32(5) & 3.4(6) & 0.325 & 0.84(6) & 0.70(2) & 0.51(1) & 0.54 \\
+5 & 0.212(2) & 0.48(7)  & 0.65(8)  & 0.28(3) & 3.6(4) & 0.281 & 1.14(5) & 0.95(3) & 0.72(3) & 0.74 \\
+6 & 0.160(2) & 0.51(8)  & 0.57(10) & 0.27(3) & 3.7(4) & 0.269 & 1.24(7) & 1.02(3) & 0.61(6) & 0.89 \\
 \end{tabular}
 \end{ruledtabular}
 \end{table*}
@@ -638,7 +640,9 @@ results and takes responsibility for the content.
 \end{acknowledgments}
 
 \section*{Data availability}
-The data and the codes that support the findings of this article are openly available~\cite{TODO-dataset}.
+The data that support the findings of this article are openly available~\cite{won2026data}.
+The repository contains the Monte Carlo block averages, the relaxed junction configurations, the simulation and
+analysis codes, and one script for each figure and for Table~\ref{tab:mc}.
 
 \appendix
 \section{Proof of the statements of Secs.~\ref{sec:model} and \ref{sec:walls}}\label{app:proof}
@@ -765,9 +769,9 @@ At $h=6J$ the crossing moves from $0.157J$ to $0.143J$ when larger sizes are inc
 (Appendix~\ref{app:floating}), so the entry for $\Tc$ at this field may be too high.
 
 For the spin stiffness at $\Tc$ we compared two extrapolations in $L=36$ to $144$:
-$\rhos(L)/\Tc=R_\infty[1+1/(2\ln L+C)]$, which gives the values in Table~\ref{tab:mc}, and a form linear in
-$1/\ln L$, which gives values lower by 20\% to 45\%.
-The data do not discriminate between them.
+$\rhos(L)/\Tc=R_\infty[1+1/(2\ln L+C)]$ and a form linear in $1/\ln L$ (Table~\ref{tab:mc}).
+The second gives values lower by 24\% to 40\%.
+The data do not discriminate between the two forms.
 All run parameters and seeds are listed with the data.(Wall stability in two directions and Hessian; junction relaxations; Monte Carlo parameters, autocorrelation
 times, stiffness extrapolation.)
 

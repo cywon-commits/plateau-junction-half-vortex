@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use these data or codes, please cite this repository and the article it accompanies."
+title: "Data and code for 'Half vortices at domain-wall junctions and the thermal transitions of the triangular Heisenberg antiferromagnet in a magnetic field'"
+authors:
+  - family-names: Won
+    given-names: Changyeon
+    affiliation: "Department of Physics, Kyung Hee University"
+version: "0.4"
+date-released: 2026-12-23
+license: MIT
+repository-code: "https://github.com/cywon-commits/plateau-junction-half-vortex"

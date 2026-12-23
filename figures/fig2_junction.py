@@ -1,6 +1,6 @@
-"""Fig. 2: winding of the transverse quadrupole around relaxed three-wall junctions (data/s2_Yuni.pkl, data/s2_V0.pkl).
+"""Fig. 2: winding of the transverse quadrupole around relaxed three-wall junctions (data/junction_configurations.npz).
 Run from the repository root:  python figures/fig2_junction.py"""
-import os, sys, pickle
+import os, sys
 import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.join(HERE, "..")
 sys.path.insert(0, HERE); sys.path.insert(0, os.path.join(ROOT, "src"))
@@ -27,8 +27,9 @@ def make():
     fig = plt.figure(figsize=(COLW, 3.55))
     gs = fig.add_gridspec(2, 3, width_ratios=[1, 1, 0.06], height_ratios=[1, 0.62], hspace=0.42, wspace=0.12, left=0.13, right=0.9, top=0.93, bottom=0.12)
     prof = {}
-    for k, (name, f, col) in enumerate((("Y", "s2_Yuni.pkl", C_Y), ("V", "s2_V0.pkl", C_V))):
-        S, h = pickle.load(open(os.path.join(ROOT, "data", f), "rb"))
+    conf = np.load(os.path.join(ROOT, "data", "junction_configurations.npz"))
+    for k, (name, key, col) in enumerate((("Y", "Y_h1.9", C_Y), ("V", "V_h3.5", C_V))):
+        S, h = conf["spins_" + key], float(conf["field_" + key])
         z, x, y = phi2(tri, S); ax = fig.add_subplot(gs[0, k]); ax.set_aspect("equal")
         sc = ax.scatter(x, y, c=np.angle(z), s=1.6, cmap="twilight", vmin=-np.pi, vmax=np.pi, lw=0, rasterized=True)
         for a in (-90, 30, 150):

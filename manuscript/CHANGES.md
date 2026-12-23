@@ -7,3 +7,6 @@
   Appendices B-E written. Text change: the extrapolated stiffness is no longer quoted as exceeding 2/pi "for both
   extrapolations" (the form linear in 1/ln L does not keep it above). New derivation: bare stiffness J/(2 sqrt 3) per
   arclength (Appendix B). No change of data. Not written yet: introduction, discussion, conclusion, abstract.
+- v0.3 (2026-12-23): introduction, discussion (mechanism, earlier simulations, open questions, applicability, range of
+  validity), conclusion and abstract written (W4). Six classic references added (bibliographic check only). No change
+  of data or figures.

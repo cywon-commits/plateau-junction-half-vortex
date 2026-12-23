@@ -1,4 +1,4 @@
-% Draft v0.2 (W3 complete): Secs. II-V, Appendices A-E, six figures. Introduction, discussion, conclusion, abstract come in W4.
+% Draft v0.3 (W4 complete): all sections written. Open: authors, funding sentence, data citation, figure review (P1-P6).
 \documentclass[reprint,aps,prb,longbibliography,amsmath,amssymb]{revtex4-2}
 \usepackage{graphicx}
 \usepackage{dcolumn}
@@ -32,13 +32,75 @@
 \date{\today}
 
 \begin{abstract}
-(To be written in W4, after the discussion and conclusion.)
+Frustrated magnets often break a discrete lattice symmetry together with a continuous spin symmetry, and whether
+the two orders are lost together depends on the defects that carry both charges.
+In the classical Heisenberg antiferromagnet on the triangular lattice in a magnetic field, the coplanar phases
+below and above the one-third magnetization plateau break the same symmetries, yet simulations found two
+transitions below the plateau and a single transition of unidentified type above it.
+We show that the difference lies in the manifold of ground states, which is a real projective space below the
+plateau and a three-sphere above it.
+Above the plateau the mirror image of a coplanar state is its rotation by $\pi$ about the field, so that each
+$\mathbb{Z}_3$ domain wall shifts the spin plane by $\pi$ and three walls meet at a half vortex; below the plateau the
+junctions carry no vorticity.
+A Coulomb-gas analysis of the two coupled angles predicts that the ratio of their stiffnesses, which the field
+tunes, selects between two separate transitions and a single transition, driven either by integer vortices or by
+the half vortices at junctions, and it relates the exponents of the sublattice, quadrupolar, and transverse spin
+correlations at the latter.
+Monte Carlo simulations agree with these relations within their errors and show that the plateau phase extends
+above the canted phase up to a field of about $3.7J$.
 \end{abstract}
 
 \maketitle
 
 \section{Introduction}\label{sec:intro}
-(To be written in W4.)
+A two-dimensional system with a continuous symmetry orders only algebraically, and it disorders by the unbinding of
+vortices~\cite{kosterlitz1973}, at which the stiffness drops by a universal amount~\cite{nelson1977}.
+When a discrete symmetry is broken at the same time, a second kind of defect, the domain wall, enters, and the
+question arises whether the two orders are lost at one temperature or at two.
+The answer depends on the defects that carry both charges.
+Where a domain wall forces a fractional vortex at its kinks, corners, or junctions, the proliferation of walls and
+the unbinding of vortices are no longer independent; this mechanism has been worked out for frustrated $XY$
+models~\cite{korshunov2002kink,korshunov2002kagome,korshunov2005} and for coupled $XY$ fields with emergent Potts
+order~\cite{drouin2022}.
+
+The Heisenberg antiferromagnet on the triangular lattice in a magnetic field is a clean setting for this question.
+Its classical ground states are degenerate beyond the symmetry of the Hamiltonian, and thermal fluctuations select
+coplanar three-sublattice states~\cite{kawamura1985}, an instance of order by
+disorder~\cite{villain1980,henley1989}: the Y state at low fields, the collinear up-up-down state of the one-third
+magnetization plateau, and the canted V state at high fields.
+Quantum fluctuations make the same selection~\cite{chubukov1991}.
+The Y and the V phase break the same symmetries, the $\mathbb{Z}_3$ of the choice of sublattice and the U(1) of
+rotations about the field, and they differ only in the arrangement of the three spins.
+
+Monte Carlo simulations nevertheless found that the two phases disorder differently~\cite{seabra2011,gvozdikova2011}.
+Below the plateau there are two transitions: a three-state Potts transition into the plateau phase and, at a much
+lower temperature, a Berezinskii-Kosterlitz-Thouless transition into the Y phase.
+Above the plateau Seabra \textit{et al.}~\cite{seabra2011} found a single continuous transition from the paramagnet
+into the V phase, with exponents that fit neither class, and left its nature open; they suggested that the vortices
+couple to the Potts variables.
+Gvozdikova \textit{et al.}~\cite{gvozdikova2011} treated the same boundary as a Berezinskii-Kosterlitz-Thouless
+transition.
+In the planar antiferromagnet in an in-plane field, the high-field phase was recognized early as a six-state
+problem~\cite{lee1986,korshunov1986}, but that model has no continuous symmetry and no vortices.
+What distinguishes the two sides of the plateau in the Heisenberg model has not been identified.
+
+We show that the distinction is topological.
+The manifold of ground states changes at the plateau from a real projective space to a three-sphere, and as a
+result the mirror image of a coplanar state, which below the plateau is a distinct state, is above the plateau the
+same state rotated by $\pi$ about the field.
+A $\mathbb{Z}_3$ domain wall of the V phase is therefore also a line across which the spin plane turns by $\pi$, and a
+junction of three walls carries a half vortex, whereas a junction in the Y phase carries none.
+The parity of the Euler number of the ground manifold is the criterion (Secs.~\ref{sec:model} and \ref{sec:walls}).
+In the effective theory of the two angles that describe the coplanar states, this ties a six-state clock variable
+to the $XY$ angle.
+Within a Coulomb-gas description the ratio $r$ of the two stiffnesses, which increases from zero at the plateau to
+one at saturation, decides the sequence of transitions: a plateau-like intermediate phase for small $r$, and a
+single transition driven by integer vortices or by half junctions for larger $r$, with relations among the
+exponents in the latter case (Sec.~\ref{sec:theory}).
+Monte Carlo simulations are consistent with these relations at three fields and locate the end of the plateau-like
+phase near $h^*\approx3.7J$ (Sec.~\ref{sec:mc}).
+Section~\ref{sec:discussion} discusses the relation to earlier simulations, open questions, and the range of
+validity.
 
 %======================================================================
 \section{Model and ground manifold}\label{sec:model}
@@ -309,7 +371,7 @@ $\ell^2/4\pi^2=\sum_d\sin^2\theta_d$ and $r\to1$: the two magnon condensates at 
 Between these limits $r$ increases monotonically [Fig.~\ref{fig:sequence}(b)].
 
 \subsection{Sequence of transitions}
-We treat the defects and the anisotropy as perturbations of the Gaussian theory.
+We treat the defects and the anisotropy as perturbations of the Gaussian theory~\cite{jose1977}.
 With $A=\rhos/T$ and $B=\rhoc/T$, their scaling dimensions are
 \begin{equation}
 \begin{aligned}
@@ -488,10 +550,86 @@ On the Y side the spin plane thus disorders with the stiffness jump of a single 
 stays locked; on the V side neither statement holds.
 
 \section{Discussion}\label{sec:discussion}
-(To be written in W4.)
+
+\subsection{Mechanism}
+The results reduce to one statement about the coplanar ground states.
+Below the plateau the linkage angle $\chi$ and the angle $\varphi$ of the spin plane are independent, and above it they
+are identified under a simultaneous shift by $\pi$, Eq.~\eqref{eq:tie}.
+The identification makes the elementary defect of the discrete order, the three-wall junction, a half vortex of
+the continuous order, with dimension $\tfrac{\pi}{4}(\rhos+\rhoc)/T$: it feels the sum of the two stiffnesses.
+Whether it or the integer vortex, which feels $\rhos$ alone, becomes relevant first is then a matter of the ratio
+$r=\rhos/\rhoc$.
+The field enters only through $r$.
+Near the plateau the transverse components are small, $\rhos\ll\rhoc$, and the spin plane disorders by itself, as it
+does on the Y side.
+Toward saturation the two stiffnesses approach each other, Eq.~\eqref{eq:bare}, and the half junctions take over.
+
+\subsection{Relation to earlier simulations}
+This picture reconciles the two descriptions of the high-field boundary.
+For $h<h^*$ the V phase is entered from the plateau-like phase by a Berezinskii-Kosterlitz-Thouless transition, as
+in Ref.~\cite{gvozdikova2011}.
+For larger fields there is a single transition that is not of that type, as in Ref.~\cite{seabra2011}: at $h=5J$
+the Potts order has $\etaP\approx1/2$ rather than the three-state Potts value, and the transverse exponent is
+$(\etaP+\etaQ)/4$ rather than $1/4$.
+The relation $\rhos/T=1/(2\pi\etaT)$ of a single $XY$ field, which Ref.~\cite{seabra2011} used to estimate the stiffness
+at the transition, does not hold there; it is replaced by Eq.~\eqref{eq:relations}.
+The suggestion of Ref.~\cite{seabra2011} that vortices couple to the Potts variables is realized by the half junction.
+
+\subsection{Open questions}
+Two predictions of the Gaussian analysis are not settled by our data.
+First, for $r>7/9$ it gives a phase with algebraic Potts and transverse order below the half-junction transition.
+We find a temperature window of the expected size at $h=6J$ and $7J$ in which the Potts correlation ratio does not
+depend on $L$, but the exponent in the window is smaller than the analysis allows (Appendix~\ref{app:floating}).
+The same question, whether the six-state boundary splits near saturation, was raised for the planar
+model~\cite{korshunov1986}, where it also remains open.
+Second, in regime (b) the analysis gives a single transition with the stiffness jump of integer vortices.
+Our data at $h=4J$, where the stiffness at $\Tc$ is closest to $2/\pi$, are compatible with this, but they do not
+separate regime (b) from regime (c).
+
+\subsection{Where the result applies}
+The topological part of the argument uses only the three-sublattice structure, the U(1) symmetry about the field,
+and the mirror symmetry of the transverse components.
+We therefore expect it to hold for easy-axis and easy-plane exchange anisotropy with the field along the symmetry
+axis, and for the coplanar phases of quantum spins on the same lattice, where the plateau has a finite width in the
+field already at zero temperature~\cite{chubukov1991}.
+The prediction that can be tested is the pattern of exponents: at the single transition above the plateau the
+correlations of the sublattice magnetization, of the transverse quadrupole, and of the transverse spin are algebraic
+with exponents tied by Eq.~\eqref{eq:relations}, and the spin stiffness at the transition exceeds $2/\pi$ times the
+temperature.
+An interaction that breaks the U(1) symmetry, such as an in-plane anisotropy, removes the quantization of the
+rotation across a wall; we conjecture that the half vortex is then replaced by a wall of the transverse phase
+attached to the junction.
+
+The construction is not specific to three sublattices.
+For $N$ sublattices near saturation the coplanar orbits form a real projective space, and the lightest walls again
+reverse the transverse components (Appendix~\ref{app:general}).
+It also parallels the dice-lattice $XY$ model at one-third frustration~\cite{korshunov2005}, in which the discrete
+variable is rough at all temperatures; in the present model it locks, which is what produces the plateau-like phase
+and the field-tuned sequence.
+
+\subsection{Range of validity}
+The statements of Secs.~\ref{sec:model} and \ref{sec:walls} about the ground manifold and the winding of $\PhiQ$ are
+exact for coplanar paths; that walls away from the junction are coplanar is established numerically, for two wall
+directions and $b\le0.1J$.
+The sequence of transitions and the exponent relations rest on the Gaussian fixed line and neglect the
+renormalization of the stiffnesses by the defects below the transition; they predict which perturbation becomes
+relevant first, not the renormalized value of $r$ at a given field.
+In the simulations the relation $\etaT=(\etaP+\etaQ)/4$ is the most robust result; the sum rule
+$1/\etaP+1/\etaQ=4$ holds within one standard deviation, with errors of ten to fifteen percent; and the stiffness at
+the transition depends on the extrapolation.
+All sizes are $L\le192$, and $h^*$ is bracketed, between $3.5J$ and $3.8J$, by data for $L\le144$.
 
 \section{Conclusion}\label{sec:conclusion}
-(To be written in W4.)
+The $\mathbb{Z}_3$ and the U(1) order of the triangular Heisenberg antiferromagnet in a field are lost separately below
+the one-third plateau and, at high fields, together above it, because above the plateau a $\mathbb{Z}_3$ domain wall
+is also a rotation of the spin plane by $\pi$.
+This follows from the change of the ground manifold from a real projective space to a three-sphere, and it makes
+the junction of three walls a half vortex.
+The ratio of the stiffness of the spin plane to that of the linkage angle then orders the transitions: near the
+plateau the spin plane disorders first and a plateau-like phase survives up to $h^*\approx3.7J$; at higher fields a
+single transition remains, whose exponents in our simulations satisfy the relations of half-junction unbinding
+within their errors.
+Whether an algebraic phase precedes this transition near saturation is the main open question.
 
 \begin{acknowledgments}
 (Funding sentence to be confirmed by the author.)

@@ -1,4 +1,4 @@
-% Draft v0.1 (W3): Secs. II-V. Introduction, discussion, conclusion, abstract and title come in W4.
+% Draft v0.2 (W3 complete): Secs. II-V, Appendices A-E, six figures. Introduction, discussion, conclusion, abstract come in W4.
 \documentclass[reprint,aps,prb,longbibliography,amsmath,amssymb]{revtex4-2}
 \usepackage{graphicx}
 \usepackage{dcolumn}
@@ -21,7 +21,6 @@
 \newcommand{\rhos}{\rho_{s}}
 \newcommand{\rhoc}{\rho_{\chi}}
 \newcommand{\Tc}{T_{c}}
-\newcommand{\placeholder}[1]{\fbox{\parbox[c][3.2cm][c]{0.92\columnwidth}{\centering\small #1}}}
 
 \begin{document}
 
@@ -119,13 +118,18 @@ carries the three Y states, and $(\chi,\varphi)$ are independent angles.
 All results of this paper follow from this difference.
 
 \begin{figure*}[t]
-\placeholder{Fig.~1 (two columns, to be drawn): (a) lattice, sublattices, and the Y, up-up-down, and V states;
-(b) the linkage and its configuration space, two circles for $M<1$ and one circle with six V states for $M>1$;
-(c) a state and its mirror image, half a turn apart on the circle.}
-\caption{The mirror image of a coplanar ground state is reached by sliding along the linkage circle only above
+\includegraphics[width=\textwidth]{figures/fig1_model.pdf}
+\caption{The mirror image of a coplanar ground state is reached by sliding along the linkage curve only above
 the plateau, where it equals a rotation by $\pi$ about the field.
-(a) Three-sublattice states of Eq.~\eqref{eq:H}. (b) Coplanar ground states as a linkage with bars $1,1,1,M$,
-$M=h/3J$~\cite{lee1986,korshunov1986}. (c) Eq.~\eqref{eq:mirror}.}
+(a) Three-sublattice states of Eq.~\eqref{eq:H}.
+(b), (c) Coplanar ground states in the plane of two of the three polar angles $\theta_d$, which is periodic in both
+directions, for $M=h/3J=0.6$ and $1.8$~\cite{lee1986,korshunov1986}.
+Circles are the Y states in (b) and the V states in (c), labeled by the minority sublattice; filled and open circles
+have opposite signs of the transverse components.
+The dotted line joins a state $p$ and its mirror image $\Rrot{\pi}p$, and the cross is the center of the inversion
+$\theta_d\to-\theta_d$.
+In (b) the curve consists of two closed loops, each of which winds around the torus; in (c) it is a single loop,
+Eq.~\eqref{eq:mirror}.}
 \label{fig:model}
 \end{figure*}
 
@@ -195,19 +199,21 @@ Figure~\ref{fig:flux} shows this flux, computed from the mechanical connection o
 plateau and $+\pi$ above it.
 
 \begin{figure}[t]
-\placeholder{Fig.~2 (to be drawn from \texttt{data/s2.pkl}): relaxed three-wall junctions for $h=1.9J$ (Y) and
-$h=3.5J$ (V); color: $\arg\PhiQ$; lines: walls; inset: $\arg\PhiQ$ on a circle of radius 20.}
+\includegraphics[width=\columnwidth]{figures/fig2_junction.pdf}
 \caption{Three $\mathbb{Z}_3$ walls that meet at a point wind the transverse quadrupole once in the V phase and not at all
-in the Y phase. Energy-minimized configurations of Eq.~\eqref{eq:H} with $b=0.05J$ on a disc of diameter 80 lattice
-spacings; the rim is pinned in $S^z$ only.}
+in the Y phase.
+(a) Phase of $\PhiQ$ on the up triangles of energy-minimized configurations of Eq.~\eqref{eq:H} with $b=0.05J$ on a disc
+of diameter 80 lattice spacings; the rim is pinned in $S^z$ only. White dashed lines: domain boundaries of the
+initial state.
+(b) Change of the phase along the circle of radius 20 drawn in (a); dotted lines mark the directions of the walls.}
 \label{fig:junction}
 \end{figure}
 
 \begin{figure}[t]
-\placeholder{Fig.~3 (to be drawn from \texttt{scripts/euler\_flux.py}): (a) the sphere $\Xm/\mathrm{U}(1)$ with its
-equator of coplanar states; (b) curvature flux through one hemisphere versus $M$.}
+\includegraphics[width=\columnwidth]{figures/fig3_flux.pdf}
 \caption{The curvature flux through one chirality hemisphere jumps from $-2\pi$ to $+\pi$ at the plateau.
-Points: numerical integration for six values of $M$; lines: $\pi e$.}
+Symbols: numerical integration of the curvature of the mechanical connection, extrapolated in the grid size;
+lines: $\pi e$.}
 \label{fig:flux}
 \end{figure}
 
@@ -283,8 +289,8 @@ $\mP=\sum_i S_i^{z}\omega^{d_i}$ & $e^{2i\chi}$ & 0 & 1 \\
 
 \subsection{Bare stiffnesses}
 For the ground states of Eq.~\eqref{eq:H} the energy of a slow modulation is isotropic and proportional to the
-squared arclength in the space of the angles $\theta_d$, with a stiffness $J/(2\sqrt3)$ per unit arclength.
-We verified this numerically on the lattice for all points of the linkage circle. Hence
+squared arclength in the space of the angles $\theta_d$, with a stiffness $J/(2\sqrt3)$ per unit arclength
+(Appendix~\ref{app:stiffness}). Hence
 \begin{equation}
   \rhoc=\frac{J}{2\sqrt3}\Bigl(\frac{\ell}{2\pi}\Bigr)^{2},\qquad
   \rhos=\frac{J}{2\sqrt3}\sum_d\sin^2\theta_d ,
@@ -344,11 +350,13 @@ There the discrete variable is always rough and the transition is of type (c) wi
 Here the discrete variable locks, and the field tunes $r$ through all four regimes.
 
 \begin{figure}[t]
-\placeholder{Fig.~4 (to be redrawn from \texttt{figures/fig\_v\_side\_phase\_diagram.py}): (a) plane of
-$(\rhos/T,\rhoc/T)$ with the phases and rays of slope $1/r$; (b) bare $r$ versus $h$.}
-\caption{Heating moves the two couplings along a ray whose slope is fixed by the stiffness ratio $r$, and the first
-boundary on the ray decides the sequence of transitions. (a) Boundaries from Eq.~\eqref{eq:dims}. (b) Bare ratio
-$r$ from Eq.~\eqref{eq:bare}.}
+\includegraphics[width=\columnwidth]{figures/fig4_sequence.pdf}
+\caption{Heating moves the two couplings along a ray whose slope is the stiffness ratio $r$, and the first
+boundary on the ray decides the sequence of transitions.
+(a) Regions bounded by the lines on which a perturbation of Eq.~\eqref{eq:dims} becomes relevant; ``critical''
+denotes algebraic Potts and transverse order. Gray lines: rays of constant $r$, with arrows in the direction of
+heating.
+(b) Bare ratio $r$ from Eq.~\eqref{eq:bare}; dotted lines mark $r=1/4$, $1/3$, and $7/9$.}
 \label{fig:sequence}
 \end{figure}
 
@@ -397,10 +405,11 @@ The three exponents obey $\etaT=(\etaP+\etaQ)/4$ within one percent at all three
 which confirms the operator content of Table~\ref{tab:operators}.
 The sum $1/\etaP+1/\etaQ$ is between $3.4$ and $3.7$, within about one standard deviation of the value $4$ of
 Eq.~\eqref{eq:relations}.
-The spin stiffness at $\Tc$ exceeds the universal value $2/\pi$ of a single $XY$ field at $h=5J$ and $6J$ for all
-sizes and for both extrapolations that we tried, and it is close to $2/\pi$ at $h=4J$.
-Its extrapolated value depends on the assumed form of the finite-size correction (Appendix~\ref{app:numerics}), so we
-quote it only as a bound.
+The spin stiffness at $\Tc$ exceeds the value $2/\pi$ of a single $XY$ field at $h=5J$ and $6J$ for all sizes
+studied, and it is closer to $2/\pi$ at $h=4J$.
+Its extrapolation to infinite size depends on the assumed form of the finite-size correction
+(Appendix~\ref{app:numerics}): one form keeps the values at $h=5J$ and $6J$ above $2/\pi$ and the other does not.
+The stiffness therefore supports the half-junction transition less firmly than the exponents do.
 
 These observations account for two features reported in Ref.~\cite{seabra2011}.
 The nearly field-independent ratio $\beta/\nu\approx1/4$ of the sublattice order is $\etaP\approx1/2$, and the
@@ -412,7 +421,8 @@ $1.5$ to $2.5$.
 \caption{Monte Carlo results for the transition out of the V phase, Eq.~\eqref{eq:H} with $b=0$, $L\le96$.
 The predictions of Eq.~\eqref{eq:relations} are $1/\etaP+1/\etaQ=4$ and $\etaT=(\etaP+\etaQ)/4$.
 The stiffness is given for $L=96$ and extrapolated with a logarithmic correction; the extrapolated value
-depends on the form of the correction and is 20\% to 45\% lower for a form linear in $1/\ln L$.}
+depends on the form of the correction and is 20\% to 45\% lower for a form linear in $1/\ln L$, which
+brings it to or below $2/\pi$.}
 \label{tab:mc}
 \begin{ruledtabular}
 \begin{tabular}{cccccccccc}
@@ -426,14 +436,17 @@ $\rhos/\Tc$ ($L=96$) & $\rhos/\Tc$ (extrap.) & $\etaP/\etaQ$ \\
 \end{ruledtabular}
 \end{table*}
 
-\begin{figure}[t]
-\placeholder{Fig.~5 (to be redrawn from \texttt{data/mc\_fine.dat}): $h=5J$. (a) $\xi_P/L$ versus $T$;
-(b) $\rhos/T$ versus $T$ with the line $2/\pi$; (c) $\etaP$, $\etaQ$, $\etaT$ and $(\etaP+\etaQ)/4$ versus $T$.
-A panel for the Y side ($h=2J$) is to be added.}
-\caption{At the single transition above the plateau the exponents obey the relations of the half-junction
-transition, and the spin stiffness exceeds the value of a single $XY$ field.}
+\begin{figure*}[t]
+\includegraphics[width=\textwidth]{figures/fig5_mc.pdf}
+\caption{At the single transition above the plateau the exponents obey $\etaT=(\etaP+\etaQ)/4$ and the spin
+stiffness exceeds, for the sizes studied, the value $2/\pi$ of a single $XY$ field, whereas below the plateau the stiffness vanishes through
+$2/\pi$.
+(a) Correlation ratio of the Potts order, (b) spin stiffness, and (c) exponents from $S\propto L^{2-\eta}$ for
+$L=36$ to $96$, at $h=5J$; the dotted line marks $\Tc$, and the sizes in (a) are those of (b).
+(d) Spin stiffness at $h=2J$.
+Error bars are one standard deviation.}
 \label{fig:mc}
-\end{figure}
+\end{figure*}
 
 \subsection{Plateau-like phase above the V phase}
 Regime (a) predicts that close to the plateau the V phase first loses its transverse order and keeps the
@@ -450,9 +463,11 @@ that it was hard to resolve.
 The bare stiffnesses put $r=1/4$ at $h=4.2J$; the renormalized ratio is larger, which moves the point to lower fields.
 
 \begin{figure}[t]
-\placeholder{Fig.~6 (to be redrawn from \texttt{data/mc\_multicritical.dat}): (a) $\rhos/T$ and $\xi_P/L$ at
-$h=3.3J$ and $4.0J$; (b) $\rhos(L)/T_P$ versus $h$ with the line $2/\pi$; (c) resulting $T$-$h$ diagram.}
-\caption{The plateau-like phase extends above the V phase up to $h^*\approx3.7J$.}
+\includegraphics[width=\columnwidth]{figures/fig6_window.pdf}
+\caption{The plateau-like phase extends above the V phase up to $h^*\approx3.7J$.
+(a) Spin stiffness at the Potts transition temperature $T_P$; it falls with $L$ below $2/\pi$ for $h<h^*$.
+(b) Transition temperatures. The onset of transverse order is shown where it lies below $T_P$; the band is the
+range of $h^*$ allowed by the sizes studied.}
 \label{fig:window}
 \end{figure}
 
@@ -558,17 +573,97 @@ The two domains are then related by a $\mathbb{Z}_3$ translation combined with $
 That walls are coplanar is an assumption, which we tested numerically (Sec.~\ref{sec:walls}).
 
 \section{Bare stiffnesses}\label{app:stiffness}
-(To be written from \texttt{notes/v-side-phase-diagram.md}, Sec.~2.)
+Let the three sublattice spins vary slowly in space while they stay in $\Xm(M)$.
+A site of sublattice $d$ has three neighbors of each of the other two sublattices, at displacements that sum to zero,
+so the terms of first order in gradients cancel, and $\sum_{\delta}(\bm\delta\cdot\nabla)^2=\tfrac32\nabla^2$ for each
+triple.
+The exchange energy per unit cell of area $3\sqrt3/2$ becomes
+$\tfrac{3J}{8}\sum_{d\ne d'}\vS_d\cdot\nabla^2\vS_{d'}$, and with $\sum_d\vS_d=M\zhat$ an integration by parts gives
+the energy density
+\begin{equation}
+  \varepsilon=\frac{J}{4\sqrt3}\sum_d|\nabla\vS_d|^2 .
+\end{equation}
+For coplanar states, $|\nabla\vS_d|^2=(\nabla\theta_d)^2+\sin^2\theta_d\,(\nabla\varphi)^2$.
+The angle $\chi$ is proportional to the arclength $\int(\sum_dd\theta_d^2)^{1/2}$ along the linkage curve, whose six arcs
+between neighboring V states are related by symmetry, so that $\sum_d(\nabla\theta_d)^2=(\ell/2\pi)^2(\nabla\chi)^2$.
+This gives Eq.~\eqref{eq:bare}.
+We checked the result against the energy of twisted configurations on a lattice with $L=48$ for all points of the
+curve and three directions of the twist.
+For $M<1$ the same expressions hold with $\ell$ the length of one of the two loops and $q=3$.(To be written from \texttt{notes/v-side-phase-diagram.md}, Sec.~2.)
 
 \section{Numerical details}\label{app:numerics}
-(Wall stability in two directions and Hessian; junction relaxations; Monte Carlo parameters, autocorrelation
+\subsection{Walls and junctions}
+For straight walls we used two geometries in which the configuration depends on one coordinate: walls that are
+uniform along $\mathbf a_1+\mathbf a_2$, a chain of 180 to 240 spins, and walls that are uniform along
+$\mathbf a_1$, a strip of 120 rows of three spins.
+The two ends were fixed to a three-sublattice ground state and to its translate rotated by an angle $\alpha$ about
+the field.
+Starting from the step profile plus random noise of amplitude 0.3 in all three components, we minimized the energy
+for $\alpha$ between $0$ and $\pi$ in steps of $\pi/6$ with four random seeds.
+In both geometries the minimum is at $\alpha=0$ for $h=1.9J$ and at $\alpha=\pi$ for $h=3.5J$, and the relaxed wall at
+the minimum has a scalar chirality of order $10^{-7}$.
+For other values of $\alpha$ the imposed twist spreads over the whole length and the energy increases monotonically
+toward the other end of the interval.
+For the first geometry the Hessian of the relaxed wall has no negative eigenvalue in the sector of out-of-plane
+deviations at twenty points with $b/J=0.02$, $0.05$, $0.10$ and $h/J$ between $0.6$ and $8$.
+
+Junctions were relaxed on a disc cut from a lattice of $96\times96$ sites.
+The initial state has $S^z=\pm1$ according to the three domains and random transverse components of amplitude
+$0.15$; the two outermost rings of sites feel a pinning field along $\pm\zhat$.
+The configurations of Fig.~\ref{fig:junction} are converged to a maximal torque below $10^{-11}J$.
+To separate noncoplanarity from the gradient of $\varphi$, we interpolated each sublattice linearly to the center of
+each triangle before taking the triple product.
+It exceeds $0.05$ on about 100 triangles at $h=3.5J$ and 190 at $h=1.9J$, all within nine lattice spacings of the
+junction.
+
+\subsection{Monte Carlo}
+The runs of Table~\ref{tab:mc} used $10^4$ sweeps for equilibration and $4\times10^4$ for measurement, with
+$L=24$, $36$, $48$, $72$, and $96$; the runs for Fig.~\ref{fig:window} extend to $L=144$, and the control at $h=2J$
+used $2\times10^4$ and $10^5$ sweeps.
+The integrated autocorrelation time of the Potts structure factor at $L=96$ and $h=2J$ is 4 to 7 sweeps near the
+onset of transverse order and 17 to 110 sweeps near $T_P$.
+$\Tc$ is the mean of the crossings of $\xi_P/L$ for the pairs $(36,72)$ and $(48,96)$.
+At $h=6J$ the crossing moves from $0.157J$ to $0.143J$ when larger sizes are included
+(Appendix~\ref{app:floating}), so the entry for $\Tc$ at this field may be too high.
+
+For the spin stiffness at $\Tc$ we compared two extrapolations in $L=36$ to $144$:
+$\rhos(L)/\Tc=R_\infty[1+1/(2\ln L+C)]$, which gives the values in Table~\ref{tab:mc}, and a form linear in
+$1/\ln L$, which gives values lower by 20\% to 45\%.
+The data do not discriminate between them.
+All run parameters and seeds are listed with the data.(Wall stability in two directions and Hessian; junction relaxations; Monte Carlo parameters, autocorrelation
 times, stiffness extrapolation.)
 
 \section{Critical window near saturation}\label{app:floating}
-(Data for $h=6J$ and $7J$; undecided.)
+Regime (d) of Sec.~\ref{sec:theory} predicts a phase with algebraic order below the half-junction transition
+when the renormalized $r$ exceeds $7/9$; the measured $\etaP/\etaQ=0.89$ at $h=6J$ is in this range.
+For $L=96$ to $192$ the correlation ratio $\xi_P/L$ is independent of size within errors over the intervals
+$0.135\le T/J\le0.155$ at $h=6J$ and $0.093\le T/J\le0.106$ at $h=7J$, about $10\%$ to $13\%$ of $\Tc$.
+A phase with algebraic order would explain this.
+However, the exponent $\etaP$ in these intervals is between $0.26$ and $0.40$, below the value $4/9$ at which the
+sixfold anisotropy becomes irrelevant, and the statistical errors of the third harmonic of the Potts phase do not
+allow us to separate an unlocking transition from the half-junction transition.
+We therefore leave open whether this window is a phase or a wide crossover.
+At $h=8J$ our runs are not equilibrated at the relevant temperatures.(Data for $h=6J$ and $7J$; undecided.)
 
 \section{General number of sublattices}\label{app:general}
-(From \texttt{notes/euler-class-and-n4-rule.md}, Sec.~4.)
+The argument of Appendix~\ref{app:proof} does not use the number of sublattices.
+For $N$ unit spins with $\sum_d\vS_d=M\zhat$, a closed path $\gamma$ of coplanar ground states winds $\PhiQ$ an odd number
+of times if and only if the lift of its projection to the fixed plane ends at the mirror image.
+Near saturation, $N-2<M<N$, the ground manifold is $S^{2N-3}$, its quotient is the complex projective space
+$\mathbb{CP}^{N-2}$, and the coplanar orbits form $\mathbb{RP}^{N-2}$; a loop carries a half vortex if and only if it is the
+nontrivial element of $\pi_1(\mathbb{RP}^{N-2})=\mathbb{Z}_2$.
+
+Which loops the walls select is an energetic question.
+We examined $N=4$ with a biquadratic coupling of equal strength between all pairs, as for a four-sublattice order
+on the triangular lattice, in the limit $b\ll J$, where the tension of a wall is the Jacobi length of its path on
+the coplanar manifold.
+In the phase with three parallel spins, above the one-half plateau, the lightest wall reverses the sign of the
+transverse components; the wall that keeps the sign is heavier by a factor of $1.6$ to $2.0$ for $M$ between $2.5$
+and $3.5$.
+A junction of an odd number of walls then carries a half vortex, as in the V phase.
+In the phase with two pairs of parallel spins, below that plateau, a lattice translation maps the two kinds of walls
+onto each other, so they are degenerate, and a junction need not carry a half vortex.
+We have not tested these statements on a lattice model.(From \texttt{notes/euler-class-and-n4-rule.md}, Sec.~4.)
 
 \bibliography{refs}
 \end{document}

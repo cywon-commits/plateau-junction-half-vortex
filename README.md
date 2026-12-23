@@ -69,6 +69,9 @@ collinear-noncollinear-defect-correspondence 의 커밋 `ed2992e` 에서 복사�
 ## 재현
 
 ```bash
+# 원고 그림 (manuscript/figures/ 에 PDF 로 저장, 각 수 초; fig3 은 약 50초)
+for f in fig1_model fig2_junction fig3_flux fig4_sequence fig5_mc fig6_window; do python figures/$f.py; done
+
 pytest tests/                                   # 링크 공간과 곡률 적분, 몇 초
 
 # 위상과 Euler 수 (현재 폴더 무관)

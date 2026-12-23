@@ -34,6 +34,10 @@
 | 다중임계점 (과제 A) | h = 3.3 에 Π 창 (T_BKT ≤ 0.270 < T_P = 0.312), h = 4 에는 없음; ρ_s(144)/T_P 가 2/π 를 지나는 h* ≈ 3.7 | [수치확인, L ≤ 144] | scripts/mc_multicritical.py, figures/fig_mc_multicritical.png |
 | 떠 있는 상 D (과제 B) | h = 6, 7 에서 ξ_P/L 이 T_c 의 10–13% 구간에서 L = 96–192 에 무관; C₃ 교차와 ξ_P/L 교차는 0–0.009 안에서 함께 내려감; h = 8 은 평형화 부족 | [판정 불가] (평탄 구간은 [수치확인]) | scripts/mc_floating.py, figures/fig_mc_floating.png |
 | ρ_s 외삽 (과제 C) | ρ_s/T_c (L → ∞, WM 꼴) = 0.70, 0.95, 1.02 (h = 4, 5, 6), 2/(πη_Q) 와 1σ 안 | [수치확인, 외삽식 의존] | scripts/mc_multicritical.py |
+| Y 쪽 대조 (h = 2) | Potts T_P = 0.367 과 BKT (ρ_s/T = 2/π, T = 0.140) 가 분리; BKT 에서 η_Q = 1.05(9), η_P = 0.000(2) | [수치확인, L ≤ 96] | scripts/mc_y_control.py, notes/v-side-phase-diagram.md 7.5절 |
+| 접합의 Φ₂ 감김 | 수렴한 접합에서 V: −1 (반지름 8–32), Y: 0, 준안정 Y: 2 | [수치확인] | scripts/junction_phi2_winding.py |
+| 접합 코어 | 비공면 (반지름 약 8 안에서 \|χ\| ~ 0.1–1). X ≅ S³ 라 M > 1 의 반정수 소용돌이는 특이 코어가 없음 | [수치확인] | 위와 같음 |
+| 벽의 공면성, 둘째 방향 | a₁ 방향으로 균일한 벽도 공면, 최소가 α = 0 (Y), π (V) | [수치확인] | scripts/wall_a1_direction.py |
 
 ## 진행 중인 작업 의뢰
 
@@ -47,7 +51,7 @@
 - `data/` 완화된 상태 (pickle)
 - `tests/` 위상 진술의 빠른 확인
 - `notes/` 해석 유도
-- `manuscript/` 원고 (아직 없음)
+- `manuscript/` 원고: `outline.md` (핵심 문장, 주장 목록, 그림 계획), `main.tex` (REVTeX 4.2, PRB), `refs.bib` (Crossref 로 확인한 항목만), `CHANGES.md`
 - `requests/` Claude Code 등에 맡기는 작업 의뢰서
 
 ## 본 논문 저장소에서 옮긴 것
